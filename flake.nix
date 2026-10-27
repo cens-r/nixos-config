@@ -8,6 +8,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     dms-plugin-registry = {
       url = "github:duxlabs-dev/dux-plugin-registry";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -27,12 +32,23 @@
     };
   };
 
-  outputs = { nixpkgs, ... }@inputs: let
+  outputs = { nixpkgs, home-manager, ... }@inputs: let
     modulePaths = dir: map (name: dir + "/${name}");
+    sharedModules = [
+      home-manager.nixosModules.default
+      {
+        home-manager = {
+          useGlobalPkgs = true;
+          useUserPackages = true;
+        };
+      }
+
+      ./modules/system
+    ];
   in {
     nixosConfigurations.obelisk = nixpkgs.lib.nixosSystem {
       specialArgs = { inherit inputs modulePaths; };
-      modules = [ ./hosts/obelisk ];
+      modules = sharedModules ++ [ ./hosts/obelisk ];
     };
   };
 }

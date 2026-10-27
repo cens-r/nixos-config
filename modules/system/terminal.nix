@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }: {
+{ config, lib, pkgs, ... }: {
   environment.systemPackages = with pkgs; [
     # Apps
     git
@@ -18,15 +18,15 @@
     ripgrep ripgrep-all # grep
   ];
 
-  programs.zoxide = {
+  home.programs.zoxide = {
     enable = true;
-    flags = [
-      "--cmd"
-      "cd"
+    enableZshIntegration = true;
+    options = [
+      "--cmd cd"
     ];
   };
 
-  programs.zsh = {
+  home.programs.zsh = {
     enable = true;
     shellAliases = {
       ls = "eza -lh --group-directories-first --icons=auto";
@@ -36,15 +36,21 @@
       "..." = "cd ../..";
       "...." = "cd ../../..";
     };
-    interactiveShellInit = ''
-      if [[ -n "$GHOSTTY_RESOURCES_DIR" &&
-            -r "$GHOSTTY_RESOURCES_DIR/shell-integration/zsh/ghostty-integration" ]]; then
-        source "$GHOSTTY_RESOURCES_DIR/shell-integration/zsh/ghostty-integration"
-      fi
+    siteFunctions = {
+      open = "xdg-open \"$@\" >/dev/null 2>&1 &";
+    };
 
-      open() {
-        xdg-open "$@" >/dev/null 2>&1 &
-      }
-    '';
-  }; 
+    oh-my-zsh = {
+      enable = true;
+    };
+  };
+  
+  programs.zsh.enable = true;
+  users.users.${config.user.name}.shell = pkgs.zsh;
+
+  home.programs.oh-my-posh = {
+    enable = true;
+    enableZshIntegration = true;
+    useTheme = "fish";
+  };
 }

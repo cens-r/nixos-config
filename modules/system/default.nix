@@ -2,9 +2,11 @@
   imports = [
     ./boot.nix
     ./nix.nix
+    ./home.nix
     ./users.nix
     ./terminal.nix
     ./networking.nix
+    ./fonts.nix
   ]; 
 
   # Configure locale:

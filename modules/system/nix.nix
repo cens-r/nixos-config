@@ -1,4 +1,6 @@
-{
+let
+  stateVersion = (import ./version.nix).stateVersion;
+in {
   nix = {
     settings.trusted-users = [ "@wheel" ];
     settings.experimental-features = [
@@ -22,5 +24,5 @@
     config.allowUnfree = true;
   };
 
-  system.stateVersion = "26.05";
+  system.stateVersion = stateVersion;
 }

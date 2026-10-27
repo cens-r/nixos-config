@@ -4,7 +4,7 @@
     inputs.dux-calendar.nixosModules.default
   ];
 
-  programs.dms-shell = {
+  programs.dux-shell = {
     enable = true;
 
     plugins = {
@@ -20,7 +20,7 @@
     };
   };
 
-  programs.dsearch.enable = true; # File Search
+  programs.dux-search.enable = true; # File Search
   programs.dank-calendar = { # NOTE: This will probably be changed to `dux-calendar` at some point
     enable = true;
     systemd.enable = true;
