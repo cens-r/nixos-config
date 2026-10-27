@@ -51,6 +51,6 @@
   home.programs.oh-my-posh = {
     enable = true;
     enableZshIntegration = true;
-    useTheme = "fish";
+    useTheme = "catppuccin_frappe";
   };
 }
