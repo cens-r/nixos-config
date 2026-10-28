@@ -1,8 +1,9 @@
-{ config, lib, pkgs, ... }: {
+{ inputs, config, lib, pkgs, ... }: {
+  home.imports = [ inputs.lazyvim.homeManagerModules.default ];
+
   environment.systemPackages = with pkgs; [
     # Apps
     git
-    neovim
 
     # Utility
     jq
@@ -24,6 +25,10 @@
     options = [
       "--cmd cd"
     ];
+  };
+
+  home.programs.lazyvim = {
+    enable = true;
   };
 
   home.programs.zsh = {
@@ -68,7 +73,14 @@
       "...." = "cd ../../..";
     };
     siteFunctions = {
-      open = "xdg-open \"$@\" >/dev/null 2>&1 &";
+      n = ''
+        if [ "$#" -eq 0 ]; then
+          command nvim .
+        else
+          command nvim "$@"
+        fi
+      '';
+      open = "xdg-open \"$@\" >/dev/null 2>&1 &!";
     }; 
   };
   
