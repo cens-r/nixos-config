@@ -4,6 +4,7 @@
   environment.systemPackages = with pkgs; [
     # Apps
     git
+    gh
 
     # Utility
     jq
