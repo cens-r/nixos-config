@@ -22,6 +22,7 @@
       "hfjbmagddngcpeloejdejnfgbamkjaeg" # Vimium C
     ]; 
     extraOptsRecommended = {
+      # List can be found here: https://chromeenterprise.google/policies/
       "ShowHomeButton" = false;
       "RestoreOnStartup" = 5; # Open to New Tab 
     };

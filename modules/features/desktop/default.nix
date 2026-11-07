@@ -1,19 +1,15 @@
 { pkgs, modulePaths, ... }: {
-  imports = modulePaths ../../apps [
-    # Interface
-    "hyprland.nix"
-    "dms.nix"
-    "sddm.nix"
-
-    # Applications
+  imports = [
+    ./hyprland.nix
+    ./dms.nix
+    ./sddm.nix
+  ] ++ (modulePaths ../../apps [
     "chromium"
     "ghostty.nix"
     "nemo.nix"
-    
-    # Media
     "vesktop.nix"
     "spotify.nix"
-  ];
+  ]);
   
   environment = {
     sessionVariables.NIXOS_OZONE_WL = "1";
