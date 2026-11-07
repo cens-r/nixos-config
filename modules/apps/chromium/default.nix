@@ -3,6 +3,15 @@
     (chromium.override {
       enableWideVine = true; # Enables DRM
     })
+
+    # Web Apps:
+    (makeDesktopItem {
+      name = "youtube";
+      desktopName = "YouTube";
+      icon = ./icons/youtube.svg;
+      categories = [ "AudioVideo" ];
+      exec = "chromium --app=https://www.youtube.com/";
+    })
   ];
 
   programs.chromium = {
@@ -11,18 +20,10 @@
       "nngceckbapebfimnlniiiahkandclblb" # Bitwarden
       "ddkjiahejlhfcafbddmgiahcphecmpfh" # uBlock Origin Lite
       "hfjbmagddngcpeloejdejnfgbamkjaeg" # Vimium C
-    ];
+    ]; 
     extraOptsRecommended = {
       "ShowHomeButton" = false;
-      "RestoreOnStartup" = 5; # Open to New Tab
-      "WebAppInstallForceList" = [
-        {
-          "custom_name" = "YouTube";
-          "create_desktop_shortcut" = true;
-          "default_launch_container" = "window";
-          "url" = "https://youtube.com";
-        }
-      ];
+      "RestoreOnStartup" = 5; # Open to New Tab 
     };
   };
 

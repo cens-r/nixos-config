@@ -6,7 +6,7 @@
     "sddm.nix"
 
     # Applications
-    "chromium.nix"
+    "chromium"
     "ghostty.nix"
     "nemo.nix"
     
@@ -19,6 +19,7 @@
     sessionVariables.NIXOS_OZONE_WL = "1";
     systemPackages = with pkgs; [
       vimix-cursors
+      dex # Used to launch .desktop files
     ];
   };
 }
