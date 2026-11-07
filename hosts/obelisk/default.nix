@@ -9,7 +9,7 @@
   nixpkgs.hostPlatform = "x86_64-linux";
   networking.hostName = "obelisk";
 
-  services.upower = {
-    enable = true;
+  services = {
+    upower.enable = true;
   };
 }

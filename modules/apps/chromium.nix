@@ -15,6 +15,14 @@
     extraOptsRecommended = {
       "ShowHomeButton" = false;
       "RestoreOnStartup" = 5; # Open to New Tab
+      "WebAppInstallForceList" = [
+        {
+          "custom_name" = "YouTube";
+          "create_desktop_shortcut" = true;
+          "default_launch_container" = "window";
+          "url" = "https://youtube.com";
+        }
+      ];
     };
   };
 
