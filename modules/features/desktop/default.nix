@@ -1,7 +1,7 @@
 { pkgs, modulePaths, ... }: {
   imports = [
-    ./hyprland.nix
-    ./dms.nix
+    ./hyprland
+    ./dms
     ./sddm.nix
   ] ++ (modulePaths ../../apps [
     "chromium"
@@ -12,7 +12,6 @@
   ]);
   
   environment = {
-    sessionVariables.NIXOS_OZONE_WL = "1";
     systemPackages = with pkgs; [
       vimix-cursors
       dex # Used to launch .desktop files

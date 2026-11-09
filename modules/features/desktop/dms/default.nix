@@ -20,13 +20,22 @@
     };
   };
 
-  programs.dux-search.enable = true; # File Search
-  programs.dank-calendar = { # NOTE: This will probably be changed to `dux-calendar` at some point
+  programs.dux-search.enable = true;
+  programs.dank-calendar = {
+    # NOTE: This will probably be changed to `dux-calendar` at some point
     enable = true;
     systemd.enable = true;
-  }; # Calendar
+  };
 
   environment.systemPackages = with pkgs; [
     wtype # Used for Clipboard History
   ];
+
+  home = { config, ... }: let
+    src = "${config.my.nixos}/modules/features/desktop";
+    link = config.lib.file.mkOutOfStoreSymlink;
+  in {
+    xdg.configFile."hypr/dms".source = link "${src}/hyprland/config/dms";
+    xdg.configFile."dms".source = link "${src}/dms/config";
+  };
 }

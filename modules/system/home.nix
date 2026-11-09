@@ -9,7 +9,16 @@ in {
 
   config = {
     home-manager.users.${config.user.name} = lib.mkMerge [
-      { home.stateVersion = stateVersion; }
+      ({ config, ... }: {
+        options.my.nixos = lib.mkOption {
+          description = "Absolute path of the NixOS configuration directory.";
+          default = "${config.home.homeDirectory}/.nixos";
+          type = lib.types.str;
+        };
+        config = {
+          home.stateVersion = stateVersion;
+        };
+      })
       config.home
     ];
 
