@@ -27,7 +27,8 @@
     };
 
     lazyvim = {
-      url = "github:pfassina/lazyvim-nix";
+      # Pinned until fix: https://github.com/pfassina/lazyvim-nix/issues/117
+      url = "github:pfassina/lazyvim-nix/2189337";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

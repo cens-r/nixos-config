@@ -2,18 +2,15 @@
   home.imports = [ inputs.lazyvim.homeManagerModules.default ];
 
   environment.systemPackages = with pkgs; [
-    gh
-    git
-
-    zip
-    unzip
-
     jq
     fzf
     btop
     tmux
 
-    # Replacements
+    git gh
+    zip unzip
+
+    # Replacements:
     fd # find
     bat # cat
     eza # ls
