@@ -1,5 +1,5 @@
 { pkgs, modulePaths, ... }: {
-  imports = modulePaths ../../apps/ [
+  imports = modulePaths ../../apps [
     "flatpak.nix"
   ];
 
