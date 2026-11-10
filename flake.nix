@@ -53,9 +53,16 @@
       ./modules/system
     ];
   in {
-    nixosConfigurations.obelisk = nixpkgs.lib.nixosSystem {
-      specialArgs = { inherit inputs modulePaths; };
-      modules = sharedModules ++ [ ./hosts/obelisk ];
+    nixosConfigurations = {
+      obelisk = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs modulePaths; };
+        modules = sharedModules ++ [ ./hosts/obelisk ];
+      };
+
+      monolith = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs modulePaths; };
+        modules = sharedModules ++ [ ./hosts/monolith ];
+      };
     };
   };
 }
