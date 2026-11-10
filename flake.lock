@@ -274,7 +274,8 @@
         "nixcord": "nixcord",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs",
-        "silentSDDM": "silentSDDM"
+        "silentSDDM": "silentSDDM",
+        "split-monitor-workspaces": "split-monitor-workspaces"
       }
     },
     "silentSDDM": {
@@ -294,6 +295,22 @@
       "original": {
         "owner": "uiriansan",
         "repo": "SilentSDDM",
+        "type": "github"
+      }
+    },
+    "split-monitor-workspaces": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794333413,
+        "narHash": "sha256-sEWlLcUkvEZ8SacJe7OW2m6BKwwGd/8E7TJD4ClzdmU=",
+        "owner": "zjeffer",
+        "repo": "split-monitor-workspaces",
+        "rev": "83cf651e024490d627c7cbdc03206af043ceca5b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "zjeffer",
+        "repo": "split-monitor-workspaces",
         "type": "github"
       }
     },

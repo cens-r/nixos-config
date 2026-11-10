@@ -2,17 +2,24 @@
   description = "The connective tissue of my NixOS system.";
 
   inputs = {
+    # Nix:
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable"; 
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
     nixos-hardware = {
       url = "github:NixOS/nixos-hardware";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Hyprland:
+    split-monitor-workspaces = {
+      url = "github:zjeffer/split-monitor-workspaces";
+      flake = false;
+    };
+
+    # Dank Material Shell:
     dms-plugin-registry = {
       url = "github:duxlabs-dev/dux-plugin-registry";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -25,13 +32,15 @@
       url = "github:uiriansan/SilentSDDM";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
+ 
+    # Terminal:
     lazyvim = {
       # Pinned until fix: https://github.com/pfassina/lazyvim-nix/issues/117
       url = "github:pfassina/lazyvim-nix/2189337";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Applications:
     nixcord = {
       url = "github:4evy/nixcord";
       inputs.nixpkgs.follows = "nixpkgs";

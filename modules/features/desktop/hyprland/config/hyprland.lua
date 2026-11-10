@@ -85,15 +85,24 @@ local attempt_require = function (...)
   return pcall(require, ...)
 end
 
---require("dms.colors")
+-- Handled by DMS:
 attempt_require("dms.outputs")
-attempt_require("dms.layout")
+attempt_require("dms.colors")
+
+-- Handled by Home-Manager:
 attempt_require("dms.cursor")
+attempt_require("dms.layout")
+attempt_require("dms.windowrules")
 attempt_require("dms.binds")
 attempt_require("dms.binds-user")
-attempt_require("dms.windowrules")
 
--- Overwrites:
+-- Hyprland Plugins:
+attempt_require("plugins")
+
+-- Overwrite auto-generated settings:
+hl.config({
+  cursor = { no_hardware_cursors = 1 },
+})
 hl.window_rule({
     match = { float = true },
     sync_fullscreen = false,

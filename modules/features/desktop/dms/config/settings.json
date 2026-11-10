@@ -333,8 +333,8 @@
         {
           "id": "workspaceSwitcher",
           "enabled": true,
-          "showWorkspaceIndex": true,
-          "showWorkspaceName": false,
+          "showWorkspaceIndex": false,
+          "showWorkspaceName": true,
           "showWorkspacePadding": false,
           "showWorkspaceApps": true,
           "workspaceDragReorder": true,
@@ -342,7 +342,7 @@
           "workspaceAppIconSizeOffset": 0,
           "groupWorkspaceApps": true,
           "workspaceFollowFocus": false,
-          "showOccupiedWorkspacesOnly": false,
+          "showOccupiedWorkspacesOnly": true,
           "reverseScrolling": false,
           "dwlShowAllTags": false,
           "workspaceColorMode": "default",
@@ -808,5 +808,8 @@
   "batteryCriticalNotificationType": 0,
   "notificationShowTimeoutBar": true,
   "density": "compact",
-  "osdWorkspaceEnabled": false
+  "osdWorkspaceEnabled": false,
+  "hyprlandMotionBlurEnabled": false,
+  "hyprlandWobbleEnabled": false,
+  "hyprlandGlowEnabled": false
 }
