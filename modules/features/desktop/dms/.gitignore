@@ -2,3 +2,4 @@ config/plugins/
 config/firefox.css
 config/.changelog-*
 config/.firstlaunch
+config/plugins.lock.json
