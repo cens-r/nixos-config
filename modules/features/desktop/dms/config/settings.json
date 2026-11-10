@@ -170,7 +170,7 @@
     },
     "hyprland": {
       "hideOnKeyPress": false,
-      "hideOnTouch": false,
+      "hideOnTouch": true,
       "inactiveTimeout": 0
     },
     "dwl": {
