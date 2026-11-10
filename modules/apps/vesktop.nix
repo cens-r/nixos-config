@@ -1,28 +1,29 @@
 { inputs, config, ... }: {
-  imports = [ inputs.nixcord.nixosModules.nixcord ];
+  home = {
+    imports = [ inputs.nixcord.homeModules.nixcord ];
 
-  programs.nixcord = {
-    enable = true;
-    user = config.user.name;
+    programs.nixcord = {
+      enable = true;
 
-    discord.vencord.enable = true;
+      discord.vencord.enable = true;
 
-    discord.enable = false;
-    vesktop.enable = true;
+      discord.enable = false;
+      vesktop.enable = true;
 
-    config.plugins = {
-      crashHandler.enable = true;
-      messageLogger = {
-        enable = true;
-        collapseDeleted = true;
-        ignoreSelf = true;
-        inlineEdits = false;
+      config.plugins = {
+        crashHandler.enable = true;
+        messageLogger = {
+          enable = true;
+          collapseDeleted = true;
+          ignoreSelf = true;
+          inlineEdits = false;
+        };
+        webKeybinds = {
+          enable = true;
+          overrideCommonKeybinds = true;
+        };
+        webScreenShareFixes.enable = true;
       };
-      webKeybinds = {
-        enable = true;
-        overrideCommonKeybinds = true;
-      };
-      webScreenShareFixes.enable = true;
     };
   };
 }
