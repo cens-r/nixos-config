@@ -9,6 +9,7 @@
     "nemo.nix"
     "vesktop.nix"
     "spotify.nix"
+    "mpv.nix"
   ]);
   
   environment = {
