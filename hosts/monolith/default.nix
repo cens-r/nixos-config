@@ -8,4 +8,9 @@
 
   nixpkgs.hostPlatform = "x86_64-linux";
   networking.hostName = "monolith";
+
+  # Symlink to HDD (storage):
+  home = { config, ... }: {
+    file."Storage".source = config.lib.file.mkOutOfStoreSymlink "/mnt/storage";
+  };
 }
