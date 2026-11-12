@@ -148,7 +148,8 @@
   "sortAppsAlphabetically": false,
   "appLauncherGridColumns": 4,
   "spotlightSectionViewModes": {
-    "files": "tile"
+    "files": "tile",
+    "apps": "grid"
   },
   "appDrawerSectionViewModes": {},
   "niriOverviewOverlayEnabled": true,
