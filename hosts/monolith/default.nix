@@ -5,6 +5,7 @@
   ] ++ (modulePaths ../../modules [
     "features/desktop"
     "features/gaming"
+    "apps/seanime.nix"
   ]);
 
   nixpkgs.hostPlatform = "x86_64-linux";
