@@ -35,9 +35,11 @@
     src = "${config.my.nixos}/modules/features/desktop";
     link = config.lib.file.mkOutOfStoreSymlink;
 
+    wallpaper = "dms/wallpaper.png";
+
     session = pkgs.writeText "session.json" (
       builtins.toJSON {
-        wallpaperPath = toString ../wallpaper.png;
+        wallpaperPath = "${config.xdg.dataHome}/${wallpaper}";
         showThirdPartyPlugins = true;
         configVersion = 7;
       }
@@ -59,7 +61,7 @@
       $DRY_RUN_CMD install -Dm644 ${./config/plugin_settings.json} "$f"
     '';
 
-    # .local/state/dms 
+    # .local/state/dms:
     home.activation.dms-session = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       f="${config.xdg.stateHome}/dms/session.json"
       if [ ! -e "$f" ]; then
@@ -67,5 +69,7 @@
       fi
     '';
 
+    # .local/share/dms:
+    xdg.dataFile."${wallpaper}".source = link "${src}/wallpaper.png";
   };
 }

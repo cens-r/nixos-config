@@ -266,7 +266,7 @@
   "notificationHistorySaveCritical": true,
   "notificationRules": [],
   "osdAlwaysShowValue": false,
-  "osdPosition": 3,
+  "osdPosition": 0,
   "osdVolumeEnabled": true,
   "osdMediaVolumeEnabled": true,
   "osdMediaPlaybackEnabled": false,
@@ -812,5 +812,6 @@
   "osdWorkspaceEnabled": false,
   "hyprlandMotionBlurEnabled": false,
   "hyprlandWobbleEnabled": false,
-  "hyprlandGlowEnabled": false
+  "hyprlandGlowEnabled": false,
+  "osdPositionOverrides": {}
 }
