@@ -5,10 +5,12 @@
     programs.nixcord = {
       enable = true;
 
-      discord.vencord.enable = true;
-
       discord.enable = false;
+
       vesktop.enable = true;
+      vesktopConfig = {
+        webRTCIPHandlingPolicy = "default_public_and_private_interfaces";
+      };
 
       config.plugins = {
         crashHandler.enable = true;
@@ -24,6 +26,6 @@
         };
         webScreenShareFixes.enable = true;
       };
-    };
+    }; 
   };
 }
