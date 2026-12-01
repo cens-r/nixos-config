@@ -1,4 +1,4 @@
-{ inputs, pkgs, modulePaths, ... }: {
+{ inputs, config, pkgs, modulePaths, ... }: {
   imports = [
     ./hardware.nix
     # TODO: Add the nixos-hardware modules
@@ -10,6 +10,20 @@
 
   nixpkgs.hostPlatform = "x86_64-linux";
   networking.hostName = "monolith";
+
+  hardware = {
+    graphics = {
+      enable = true;
+      enable32Bit = true;
+    };
+    nvidia = {
+      open = true;
+      nvidiaSettings = true;
+      package = config.boot.kernelPackages.nvidiaPackages.stable;
+    };
+  };
+  services.xserver.videoDrivers = [ "nvidia" ];
+  
 
   # Symlink to HDD (storage):
   home = { config, ... }: let
