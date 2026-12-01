@@ -71,6 +71,7 @@
     shellAliases = {
       ls = "eza -lh --group-directories-first --icons=auto";
       lt = "eza --tree --level=2 --long --icons --git";
+      la = "ls -a";
 
       ".." = "cd ..";
       "..." = "cd ../..";

@@ -4,12 +4,13 @@
     ./dms
     ./sddm.nix
   ] ++ (modulePaths ../../apps [
-    "chromium"
     "ghostty.nix"
+    "mpv.nix"
     "nemo.nix"
+    
+    "chromium"
     "vesktop.nix"
     "spotify.nix"
-    "mpv.nix"
   ]);
   
   environment = {
