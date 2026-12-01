@@ -46,6 +46,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     }; 
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
+
+    obsidian-extensions = {
+      url = "github:karaolidis/nix-obsidian-extensions";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { nixpkgs, home-manager, ... }@inputs: let
