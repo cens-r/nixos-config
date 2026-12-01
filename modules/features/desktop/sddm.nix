@@ -10,4 +10,6 @@
     enable = true;
     theme = "default";
   };
+
+  security.pam.services.sddm.enableGnomeKeyring = true;
 }

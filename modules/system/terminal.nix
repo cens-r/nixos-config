@@ -6,8 +6,9 @@
     fzf
     btop
     tmux
+    fastfetch
 
-    git gh
+    git
     zip unzip
 
     # Replacements:
@@ -16,6 +17,11 @@
     eza # ls
     ripgrep ripgrep-all # grep
   ];
+
+  home.programs.gh = {
+    enable = true;
+    gitCredentialHelper.enable = true;
+  };
 
   home.programs.zoxide = {
     enable = true;
