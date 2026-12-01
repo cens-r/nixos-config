@@ -286,6 +286,27 @@
         "url": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst"
       }
     },
+    "obsidian-extensions": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "treefmt-nix": "treefmt-nix_2"
+      },
+      "locked": {
+        "lastModified": 1796055842,
+        "narHash": "sha256-awOT04q4UU4/85Zvr7zIksjOMsmh64ykXC+rdHQiOWI=",
+        "owner": "karaolidis",
+        "repo": "nix-obsidian-extensions",
+        "rev": "6363792ec5e4684e1752174128a063ff1642d6e4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "karaolidis",
+        "repo": "nix-obsidian-extensions",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "dms-plugin-registry": "dms-plugin-registry",
@@ -296,6 +317,7 @@
         "nixcord": "nixcord",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs",
+        "obsidian-extensions": "obsidian-extensions",
         "silentSDDM": "silentSDDM",
         "split-monitor-workspaces": "split-monitor-workspaces"
       }
@@ -364,6 +386,27 @@
         "owner": "numtide",
         "repo": "treefmt-nix",
         "rev": "b7b56d3c8833016c650ca542b1230e6130299741",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "treefmt-nix_2": {
+      "inputs": {
+        "nixpkgs": [
+          "obsidian-extensions",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1785360170,
+        "narHash": "sha256-XE1lKgQ3eIO3E7zWryqcRsax+mYXod/5RHBn4YaR9YE=",
+        "owner": "numtide",
+        "repo": "treefmt-nix",
+        "rev": "d1187f8bc71fb8aab02395869ec3f5c1920f75c0",
         "type": "github"
       },
       "original": {
