@@ -16,7 +16,7 @@
     bat # cat
     eza # ls
     ripgrep ripgrep-all # grep
-  ];
+  ] ++ lib.optionals (config.system.isWSL) [ wsl-open ];
 
   home.programs.gh = {
     enable = true;
@@ -86,7 +86,7 @@
         fi
       '';
       open = if config.system.isWSL
-        then ''wslview "$@" >/dev/null 2>&1''
+        then ''wsl-open "$@" >/dev/null 2>&1 &!''
         else ''xdg-open "$@" >/dev/null 2>&1 &!'';
     }; 
   };
