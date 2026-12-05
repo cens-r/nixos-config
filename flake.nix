@@ -14,7 +14,7 @@
     };
     systems.url = "github:nix-systems/default";
 
-    # Security:
+    # Tooling:
     git-hooks = {
       url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -40,20 +40,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
  
-    # Terminal:
-    lazyvim = {
-      # Pinned until fix: https://github.com/pfassina/lazyvim-nix/issues/117
-      url = "github:pfassina/lazyvim-nix/2189337";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Applications:
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     nixcord = {
       url = "github:4evy/nixcord";
       inputs.nixpkgs.follows = "nixpkgs";
     }; 
-    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
-
     obsidian-extensions = {
       url = "github:karaolidis/nix-obsidian-extensions";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -72,46 +64,61 @@
       }
       ./modules/system
     ];
+    
     forEachSystem = nixpkgs.lib.genAttrs (import systems);
-  in {
-    checks = forEachSystem (system: let
+
+    mkHooks = mkHookSet: forEachSystem (system: let
       pkgs = nixpkgs.legacyPackages.${system};
-    in {
-      pre-commit-check = inputs.git-hooks.lib.${system}.run {
-        src = ./.;
-        hooks.gitleaks-dir = {
-          enable = true;
-          name = "gitleaks (dir)";
-          entry = "${pkgs.gitleaks}/bin/gitleaks dir . --redact --no-banner -v";
-          language = "system";
-          pass_filenames = false;
-        };
-      };
+    in inputs.git-hooks.lib.${system}.run {
+      src = ./.;
+      hooks = mkHookSet pkgs;
     });
 
+    hooks = {
+      pre-commit = mkHooks (pkgs: {
+        gitleaks-dir = {
+          name = "gitleaks (dir)";
+          language = "system";
+          entry = "${pkgs.gitleaks}/bin/gitleaks dir . --redact --no-banner -v";
+
+          enable = true;
+          pass_filenames = false;
+        };
+      });
+      on-commit = mkHooks (pkgs: {
+        gitleaks-staged = {
+          name = "gitleaks (staged)";
+          language = "system";
+          entry = "${pkgs.gitleaks}/bin/gitleaks git --staged --redact --no-banner -v";
+
+          enable = true;
+          pass_filenames = false;
+        };
+      });
+    };
+  in {
+    # Run repository hygiene checks using `nix flake check`:
+    checks = forEachSystem (system: {
+      pre-commit = hooks.pre-commit.${system};
+    });
+    
+    # Setup the environment using `nix develop`:
     devShells = forEachSystem (system: {
       default = let
         pkgs = nixpkgs.legacyPackages.${system};
-        commit-hooks = inputs.git-hooks.lib.${system}.run {
-          src = ./.;
-          hooks.gitleaks-staged = {
-            enable = true;
-            name = "gitleaks (staged)";
-            entry = "${pkgs.gitleaks}/bin/gitleaks git --staged --redact --no-banner -v";
-            language = "system";
-            pass_filenames = false;
-          };
-        };
+        on-commit = hooks.on-commit.${system};
       in pkgs.mkShell {
-        inherit (commit-hooks) shellHook;
-        buildInputs = commit-hooks.enabledPackages;
+        inherit (on-commit) shellHook;
+        buildInputs = on-commit.enabledPackages;
       };
     });
 
+    # Modules exposed for reuse:
     nixosModules = {
       shared = { imports = sharedModules; };
     };
 
+    # Host configurations:
     nixosConfigurations = {
       obelisk = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs modulePaths; };
