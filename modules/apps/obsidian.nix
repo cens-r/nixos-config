@@ -1,4 +1,4 @@
-{ lib, inputs, pkgs, ... }: {
+{ inputs, pkgs, ... }: {
   nixpkgs.overlays = [ inputs.obsidian-extensions.overlays.default ];
 
   home.programs.obsidian = {
