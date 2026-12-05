@@ -7,6 +7,7 @@
 
   config.users.users.${config.user.name} = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "networkmanager" ];
+    extraGroups = [ "wheel" ]
+      ++ lib.optionals (!config.system.isWSL) [ "networkmanager" ];
   };
 }

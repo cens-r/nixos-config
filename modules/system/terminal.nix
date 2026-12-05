@@ -85,7 +85,9 @@
           command nvim "$@"
         fi
       '';
-      open = "xdg-open \"$@\" >/dev/null 2>&1 &!";
+      open = if config.system.isWSL
+        then ''wslview "$@" >/dev/null 2>&1''
+        else ''xdg-open "$@" >/dev/null 2>&1 &!'';
     }; 
   };
   
