@@ -12,6 +12,13 @@
       url = "github:NixOS/nixos-hardware";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    systems.url = "github:nix-systems/default";
+
+    # Security:
+    git-hooks = {
+      url = "github:cachix/git-hooks.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Hyprland:
     split-monitor-workspaces = {
@@ -53,7 +60,7 @@
     };
   };
 
-  outputs = { nixpkgs, home-manager, ... }@inputs: let
+  outputs = { self, systems, nixpkgs, home-manager, ... }@inputs: let
     modulePaths = dir: map (name: dir + "/${name}");
     sharedModules = [
       home-manager.nixosModules.default
@@ -63,10 +70,48 @@
           useUserPackages = true;
         };
       }
-
       ./modules/system
     ];
+    forEachSystem = nixpkgs.lib.genAttrs (import systems);
   in {
+    checks = forEachSystem (system: let
+      pkgs = nixpkgs.legacyPackages.${system};
+    in {
+      pre-commit-check = inputs.git-hooks.lib.${system}.run {
+        src = ./.;
+        hooks.gitleaks-dir = {
+          enable = true;
+          name = "gitleaks (dir)";
+          entry = "${pkgs.gitleaks}/bin/gitleaks dir . --redact --no-banner -v";
+          language = "system";
+          pass_filenames = false;
+        };
+      };
+    });
+
+    devShells = forEachSystem (system: {
+      default = let
+        pkgs = nixpkgs.legacyPackages.${system};
+        commit-hooks = inputs.git-hooks.lib.${system}.run {
+          src = ./.;
+          hooks.gitleaks-staged = {
+            enable = true;
+            name = "gitleaks (staged)";
+            entry = "${pkgs.gitleaks}/bin/gitleaks git --staged --redact --no-banner -v";
+            language = "system";
+            pass_filenames = false;
+          };
+        };
+      in pkgs.mkShell {
+        inherit (commit-hooks) shellHook;
+        buildInputs = commit-hooks.enabledPackages;
+      };
+    });
+
+    nixosModules = {
+      shared = { imports = sharedModules; };
+    };
+
     nixosConfigurations = {
       obelisk = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs modulePaths; };
