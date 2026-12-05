@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "astronvim-template": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795626599,
+        "narHash": "sha256-79MWHQ6oMPIhbJPtSEi0VxlYpvKJbhu0+PV/COBLhYg=",
+        "owner": "AstroNvim",
+        "repo": "template",
+        "rev": "84b6c9957f7aa36611b963f017bc082a6d60e64f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "AstroNvim",
+        "repo": "template",
+        "type": "github"
+      }
+    },
     "dank-qml-common": {
       "flake": false,
       "locked": {
@@ -306,6 +322,7 @@
     },
     "root": {
       "inputs": {
+        "astronvim-template": "astronvim-template",
         "dms-plugin-registry": "dms-plugin-registry",
         "dux-calendar": "dux-calendar",
         "git-hooks": "git-hooks",

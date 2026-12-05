@@ -4,9 +4,9 @@
     ./nix.nix
     ./home.nix
     ./users.nix
-    ./terminal.nix
     ./networking.nix
     ./fonts.nix
+    ./terminal
   ];
 
   options.system = {

@@ -39,6 +39,12 @@
       url = "github:uiriansan/SilentSDDM";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Neovim:
+    astronvim-template = {
+      url = "github:AstroNvim/template";
+      flake = false;
+    };
  
     # Applications:
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";

@@ -16,6 +16,9 @@ in {
           type = lib.types.str;
         };
         config = {
+          home.sessionVariables = {
+            NIXOS_CONFIG_DIR = toString config.my.nixos;
+          };
           home.stateVersion = stateVersion;
         };
       })
