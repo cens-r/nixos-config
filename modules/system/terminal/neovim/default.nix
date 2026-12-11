@@ -14,7 +14,7 @@
     dest = "${config.xdg.configHome}/nvim";
 
     link = config.lib.file.mkOutOfStoreSymlink;
-    entryAfter = lib.hm.dag.entryAfter;
+    entryBetween = lib.hm.dag.entryBetween;
   in {
     xdg.configFile = {
       "nvim/lazy-lock.json" = {
@@ -31,7 +31,7 @@
       };
     };
 
-    home.activation.astrovim-template = entryAfter [ "writeBoundary" ] ''
+    home.activation.astrovim-template = entryBetween [ "linkGeneration" ] [ "writeBoundary" ] ''
       if [ -z "$DRY_RUN_CMD" ]; then
         mkdir -p "${dest}/lua/plugins"
 	      cp -r --no-preserve=mode,ownership "${inputs.astronvim-template}/." "${dest}/"
