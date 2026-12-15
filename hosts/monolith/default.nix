@@ -1,4 +1,4 @@
-{ inputs, config, pkgs, modulePaths, ... }: {
+{ config, modulePaths, ... }: {
   imports = [
     ./hardware.nix
     # TODO: Add the nixos-hardware modules

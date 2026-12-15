@@ -9,7 +9,7 @@
     "nemo.nix"
     
     "chromium"
-    "vesktop.nix"
+    "discord.nix"
     "spotify.nix"
   ]);
   
