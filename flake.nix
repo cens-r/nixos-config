@@ -31,13 +31,9 @@
       url = "github:duxlabs-dev/dux-plugin-registry";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    dux-calendar = {
-      url = "github:duxlabs-dev/dux-calendar";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    silentSDDM = {
-      url = "github:uiriansan/SilentSDDM";
-      inputs.nixpkgs.follows = "nixpkgs";
+    dux-icons = {
+      url = "github:duxlabs-dev/dux-icons";
+      flake = false;
     };
 
     # Neovim:

@@ -1,34 +1,50 @@
-{ inputs, pkgs, ... }: {
+{ inputs, config, pkgs, ... }: {
   imports = [
     inputs.dms-plugin-registry.nixosModules.default
-    inputs.dux-calendar.nixosModules.default
   ];
 
-  programs.dux-shell = {
-    enable = true;
-
-    plugins = {
-      calculator.enable = true;
-      dankscale.enable = true;
-      nixPackageRunner.enable = true;
-      webSearch.enable = true;
-    };
-
-    systemd = {
+  programs = {
+    dux-shell = {
       enable = true;
-      restartIfChanged = true;
+
+      plugins = {
+        calculator.enable = true;
+        dankscale.enable = true;
+        nixPackageRunner.enable = true;
+        webSearch.enable = true;
+      };
+
+      systemd = {
+        enable = true;
+        restartIfChanged = true;
+        target = "hyprland-session.target";
+      };
+    };
+
+    # Extra components:
+    dux-search.enable = true;
+    dux-calendar = {
+      enable = true;
+      systemd.enable = true;
     };
   };
 
-  programs.dux-search.enable = true;
-  programs.dank-calendar = {
-    # NOTE: This will probably be changed to `dux-calendar` at some point
+  services.displayManager.dux-greeter = {
     enable = true;
-    systemd.enable = true;
+    compositor.name = "hyprland";
+    configHome = "/home/${config.user.name}";
   };
+  security.pam.services.greetd.enableGnomeKeyring = true;
 
   environment.systemPackages = with pkgs; [
     wtype # Used for Clipboard History
+    (pkgs.buildGoModule {
+      pname = "dux-icons";
+      version = "unstable";
+      src = inputs.dux-icons;
+      vendorHash = null;
+      subPackages = [ "cmd/dux-icons" ];
+    })
   ];
 
   home = { config, lib, ... }: let

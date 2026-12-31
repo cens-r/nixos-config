@@ -2,7 +2,6 @@
   imports = [
     ./hyprland
     ./dms
-    ./sddm.nix
   ] ++ (modulePaths ../../apps [
     "ghostty.nix"
     "mpv.nix"
@@ -17,6 +16,8 @@
     vimix-cursors
     dex # Used to launch .desktop files
     wl-clipboard
+
+    libreoffice
   ];
 
   xdg.portal = {
@@ -48,7 +49,13 @@
 
   # Setup core services:
   services = {
+    gvfs.enable = true;
     udisks2.enable = true;
     gnome.gnome-keyring.enable = true;
+    
+    tlp = {
+      enable = true;
+      pd.enable = true;
+    };
   };
 }
